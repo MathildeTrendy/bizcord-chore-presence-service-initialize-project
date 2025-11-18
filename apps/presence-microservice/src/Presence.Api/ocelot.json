@@ -1,0 +1,10 @@
+{
+  "UpstreamHttpMethod": ["Put", "Delete", "Get", "Post"],
+  "UpstreamPathTemplate": "/channel/{channelId}",
+  "DownstreamPathTemplate": "/api/channel/{channelId}",
+  "DownstreamScheme": "https",
+  "DownstreamHostAndPorts": [{ "Host": "localhost", "Port": 5001 }],
+  "Routes": [
+    
+  ]
+}
