@@ -1,0 +1,10 @@
+bin/
+obj/
+**/*.user
+**/*.svclog
+**/*.vscode
+**/*.DS_Store
+*.md
+.git
+.gitignore
+.env

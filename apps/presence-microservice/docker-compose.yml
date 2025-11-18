@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    container_name: bizcord-rabbitmq
+    ports:
+      - "5672:5672"     # AMQP
+      - "15672:15672"   # Management UI
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  presence-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: presence-api
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      # ASP.NET
+      - ASPNETCORE_ENVIRONMENT=Development
+      - URLS=http://+:8080
+
+      - RABBITMQ_CONNECTION=amqp://guest:guest@rabbitmq/
+
+      # RabbitMQ (bruges af Program.cs / AddMessageClient / HealthChecks)
+      - RABBITMQ_HOST=rabbitmq
+      - RABBITMQ_USER=guest
+      - RABBITMQ_PASS=guest
+
+    ports:
+      - "5136:8080"
+    restart: unless-stopped
+
+volumes:
+  rabbitmq_data:
